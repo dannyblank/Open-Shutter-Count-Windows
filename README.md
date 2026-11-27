@@ -18,6 +18,9 @@ which is a Mac app. It uses the same camera code as the Mac version. It only
 > on Windows yet. If you try one, please open an issue and say whether it
 > worked.
 
+<img width="955" height="479" alt="image" src="https://github.com/user-attachments/assets/dc6825d3-7545-4056-8085-fdc6bda7aee0" />
+
+
 ## Download
 
 Everything you need is in [`tool/windows/`](tool/windows):
@@ -123,6 +126,8 @@ can see the camera again.
 5. In the dialog, **tick the box** to remove the driver:
    - Windows 11: **Attempt to remove the driver for this device**
    - Windows 10: **Delete the driver software for this device**
+<img width="539" height="263" alt="image" src="https://github.com/user-attachments/assets/8b7a08bd-d63d-405a-a39f-f1fbecf0cbca" />
+
 6. Click **Uninstall**.
 7. Unplug the camera, wait a few seconds, and plug it back in. Windows installs
    its own driver again. The camera should now appear under **Portable
