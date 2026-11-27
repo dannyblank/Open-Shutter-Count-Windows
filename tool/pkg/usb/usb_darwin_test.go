@@ -14,7 +14,7 @@ import (
 // fakeLibusb stands in for libusb, with no camera and no libusb loaded. Each
 // transfer logs the messages given, as libusb's callback would, and returns
 // rc.
-func fakeLibusb(rc int32, says ...string) *darwinDevice {
+func fakeLibusb(rc int32, says ...string) *libusbDevice {
 	api := &libusbAPI{said: &libusbLog{}}
 
 	transfer := func() int32 {
@@ -37,7 +37,7 @@ func fakeLibusb(rc int32, says ...string) *darwinDevice {
 		}[code]
 	}
 
-	return &darwinDevice{api: api, epIn: 0x81, epOut: 0x02}
+	return &libusbDevice{api: api, epIn: 0x81, epOut: 0x02}
 }
 
 func TestAnIOErrorSaysWhatLibusbSaid(t *testing.T) {

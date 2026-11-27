@@ -29,7 +29,7 @@ func (o Owner) String() string {
 // DeviceOwners says which processes have a device open, where the platform
 // can tell. It only reads. The second value is a short summary of where each
 // was found, for the debug log; it leaves out serial numbers and every other
-// property. On macOS it asks ioreg; elsewhere it returns nothing.
+// property. On macOS it asks ioreg; elsewhere, Windows included, it returns nothing.
 func DeviceOwners(ctx context.Context, info DeviceInfo) ([]Owner, string, error) {
 	return deviceOwners(ctx, info)
 }

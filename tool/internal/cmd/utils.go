@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -222,8 +223,18 @@ func openDevice(ctx context.Context, info usb.DeviceInfo) (usb.Device, error) {
 		return nil, withHint(err, noStillImageHint)
 	}
 
+	if errors.Is(err, usb.ErrNoDriver) {
+		return nil, withHint(err, noDriverHint)
+	}
+
 	if !errors.Is(err, usb.ErrBusy) {
 		return nil, err
+	}
+
+	// Windows has no camera service to stop once the camera is on WinUSB:
+	// busy there means another program has it open.
+	if runtime.GOOS == "windows" {
+		return nil, withHint(err, windowsBusyHint)
 	}
 
 	// macOS hands every camera to ptpcamerad the moment it appears, and
@@ -329,6 +340,24 @@ another camera app. ` + quit
 		return strings.Join(apps, ", ") + " have the camera open. " + quit
 	}
 }
+
+// noDriverHint is shown on Windows when the camera still has Windows' own
+// driver. Nothing was sent to the camera.
+const noDriverHint = `Windows is using its own camera driver for the camera, which this tool can't
+talk through. No commands were sent to it. Install the WinUSB driver for it
+once, with Zadig (https://zadig.akeo.ie):
+  1. Connect the camera and switch it on.
+  2. Run Zadig, open Options and tick List All Devices.
+  3. Pick the camera from the list (it shows under its own name), choose WinUSB
+     as the driver, and click Replace Driver.
+  4. Unplug the camera, plug it back in, and try again.
+To undo it later, find the camera in Device Manager, choose Uninstall device,
+tick the option to remove its driver, and plug the camera in again.`
+
+// windowsBusyHint is shown on Windows when another program has the camera.
+const windowsBusyHint = `Another program has the camera open: EOS Utility, Lightroom, Windows Photos or
+another camera app. Close it completely, including from the system tray, then
+unplug the camera, plug it back in, and try again.`
 
 // session is an open conversation with a camera, plus the reader that knows
 // how to ask it for a count.

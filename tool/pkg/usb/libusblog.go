@@ -8,14 +8,14 @@ import (
 
 // libusb only says why a transfer failed in its log: its error codes are too
 // coarse to tell, and LIBUSB_ERROR_IO covers anything IOKit can answer (issue
-// 39). So the macOS backend turns libusb's log on at warning level and keeps
+// 39). So the libusb backend turns libusb's log on at warning level and keeps
 // what libusb says during each transfer, to add to that transfer's error.
 //
 // Nothing else libusb says is kept. It warns on every failed open or claim,
 // and the open is retried every few milliseconds while ptpcamerad has the
 // camera, which would flood the app's log, and the issue link that carries it.
 //
-// The log is here, not in usb_darwin.go, so it can be tested anywhere.
+// The log is here, not in libusb.go, so it can be tested anywhere.
 
 // libusb's log levels (enum libusb_log_level in libusb.h). Only errors and
 // warnings are kept: with LIBUSB_DEBUG set libusb ignores the level it's given

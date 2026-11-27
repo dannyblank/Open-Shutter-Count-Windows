@@ -1,10 +1,10 @@
-//go:build !darwin
+//go:build !darwin && !windows
 
 package usb
 
 import "context"
 
-// Open Shutter Count reads cameras on macOS only. This lets everything else
+// Open Shutter Count reads cameras on macOS and Windows only. This lets everything else
 // build and run its tests on other machines, where no camera is ever found.
 
 func list() ([]DeviceInfo, error) {

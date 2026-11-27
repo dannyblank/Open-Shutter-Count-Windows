@@ -44,6 +44,10 @@ var (
 	// Backends that can tell it apart wrap it.
 	ErrIO = errors.New("USB input/output error")
 
+	// ErrNoDriver is returned on Windows when the camera still has Windows'
+	// own driver, which libusb can't talk through, rather than WinUSB.
+	ErrNoDriver = errors.New("the camera doesn't have the WinUSB driver")
+
 	// ErrNoStillImage is returned when a device offers no still image (PTP)
 	// interface, which is how a camera in a webcam or other USB mode looks.
 	ErrNoStillImage = errors.New("the device offers no still image (PTP) interface")
